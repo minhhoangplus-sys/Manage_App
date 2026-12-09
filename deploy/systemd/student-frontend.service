@@ -1,0 +1,17 @@
+[Unit]
+Description=StudentHub Next.js Frontend
+After=network.target student-backend.service
+
+[Service]
+Type=simple
+User=__APP_USER__
+WorkingDirectory=__APP_DIR__/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=BACKEND_INTERNAL_URL=http://127.0.0.1:8000
+ExecStart=/usr/bin/npm run start -- -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
